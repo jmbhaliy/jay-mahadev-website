@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Order | JAY MAHADEV</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    background: #f3f6f1;
+    color: #24352a;
+}
+
+.tracking-box {
+    position: relative;
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border-top: 5px solid #c49a35;
+}
+
+.brand {
+    text-align: center;
+    color: #14532d;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.gold-line {
+    width: 75px;
+    height: 3px;
+    background: #c49a35;
+    margin: 15px auto 25px;
+}
+
+h2 {
+    text-align: center;
+    color: #14532d;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 13px;
+    border: 1px solid #d8dfd8;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #c49a35;
+    box-shadow: 0 0 0 3px rgba(196,154,53,0.12);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    background: #14532d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0f4022;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#result {
+    margin-top: 25px;
+}
+
+.error {
+    padding: 13px;
+    background: #fff0f0;
+    color: #b42318;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.loading {
+    text-align: center;
+    color: #14532d;
+    padding: 15px;
+}
+
+.order-card {
+    border: 1px solid #e4e9e3;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.order-heading {
+    color: #14532d;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    color: #14532d;
+    font-weight: bold;
+}
+
+.timeline {
+    margin: 25px 0;
+}
+
+.timeline-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #14532d;
+    margin-bottom: 22px;
+}
+
+.steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    gap: 4px;
+}
+
+.steps::before {
+    content: "";
+    position: absolute;
+    height: 4px;
+    background: #e4e9e3;
+    top: 15px;
+    left: 10%;
+    right: 10%;
+}
+
+.step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    flex: 1;
+    font-size: 11px;
+    color: #999;
+}
+
+.circle {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 9px;
+    border-radius: 50%;
+    background: #e4e9e3;
+    color: #777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.step.completed {
+    color: #14532d;
+    font-weight: bold;
+}
+
+.step.completed .circle {
+    background: #14532d;
+    color: white;
+    border: 2px solid #c49a35;
+}
+
+.products-title {
+    color: #14532d;
+    margin: 25px 0 12px;
+}
+
+.product-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.total-box {
+    background: #f3f6f1;
+    border: 1px solid #d8e2d5;
+    padding: 16px;
+    border-radius: 9px;
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: #14532d;
+    font-size: 18px;
+}
+
+.final-message {
+    padding: 15px;
+    margin-top: 20px;
+    text-align: center;
+    background: #f3f6f1;
+    border-radius: 9px;
+    color: #14532d;
+    line-height: 1.6;
+}
+
+.cancelled {
+    color: #b42318;
+    background: #fff0f0;
+}
+
+.footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width: 480px) {
+    .tracking-box {
+        padding: 20px 15px;
+        margin: 15px auto;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .detail-row {
+        font-size: 13px;
+    }
+
+    .step {
+        font-size: 9px;
+    }
+
+    .circle {
+        width: 28px;
+        height: 28px;
+    }
+
+    .total-box {
+        font-size: 16px;
+    }
+}
+.premium-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #d8b45a, #a77b20);
+    color: #ffffff;
+    border: 1px solid #f0d58a;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 400;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(164, 121, 31, 0.28);
+    transition: all 0.25s ease;
+}
+
+.premium-close-btn:hover {
+    background: linear-gradient(145deg, #14532d, #0b3820);
+    transform: rotate(90deg);
+    box-shadow: 0 5px 15px rgba(20, 83, 45, 0.3);
+}
+
+
+/* PREMIUM ORDER TIMELINE */
+
+.premium-timeline {
+    margin: 28px 0;
+    padding: 24px 15px;
+    background: linear-gradient(145deg, #f7fbf7, #fffdf5);
+    border: 1px solid #e4d3a0;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(20, 83, 45, 0.07);
+}
+
+.premium-timeline h3 {
+    text-align: center;
+    color: #14532d;
+    font-size: 19px;
+    margin: 0 0 25px;
+}
+
+.premium-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.premium-step {
+    flex: 1;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+}
+
+.premium-circle {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 10px;
+    border: 2px solid #d5d5d5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    font-size: 15px;
+}
+
+.premium-step.completed {
+    color: #14532d;
+}
+
+/* DIFFERENT COLORS FOR EACH ORDER STAGE */
+
+.premium-step:nth-child(1).completed .premium-circle {
+    background: linear-gradient(145deg, #facc15, #ca8a04);
+    border-color: #ca8a04;
+    color: white;
+}
+
+.premium-step:nth-child(2).completed .premium-circle {
+    background: linear-gradient(145deg, #60a5fa, #2563eb);
+    border-color: #2563eb;
+    color: white;
+}
+
+.premium-step:nth-child(3).completed .premium-circle {
+    background: linear-gradient(145deg, #c084fc, #7e22ce);
+    border-color: #7e22ce;
+    color: white;
+}
+
+.premium-step:nth-child(4).completed .premium-circle {
+    background: linear-gradient(145deg, #4ade80, #15803d);
+    border-color: #15803d;
+    color: white;
+}
+
+.premium-step.completed .premium-circle {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 450px) {
+    .premium-timeline {
+        padding: 20px 8px;
+    }
+
+    .premium-step {
+        font-size: 10px;
+    }
+
+    .premium-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+}
+/* ANIMATED ORDER PROGRESS LINE */
+
+.premium-steps {
+    position: relative;
+}
+
+.premium-progress-line {
+    position: absolute;
+    top: 17px;
+    left: 12.5%;
+    width: 75%;
+    height: 4px;
+    background: #dedede;
+    border-radius: 10px;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.premium-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #facc15, #2563eb, #7e22ce, #15803d);
+    border-radius: 10px;
+    transition: width 1.5s ease-in-out;
+}
+
+.premium-step {
+    position: relative;
+    z-index: 1;
+}
+
+.premium-circle {
+    position: relative;
+    z-index: 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="tracking-box">
+    <button
+    type="button"
+    class="premium-close-btn"
+    onclick="window.location.href='/'"
+    aria-label="Close tracking page"
+>
+    ×
+</button>
+
+    <div class="brand">ॐ JAY MAHADEV</div>
+    <div class="gold-line"></div>
+
+    <h2>Track Your Order</h2>
+
+    <p class="subtitle">
+        Enter your Order Tracking ID and registered Mobile Number
+        to check your order status.
+    </p>
+
+    <form id="trackingForm">
+
+        <input
+            type="text"
+            id="trackingId"
+            placeholder="Enter Order Tracking ID"
+            required
+        >
+
+        <input
+            type="tel"
+            id="mobileNumber"
+            placeholder="Enter Registered Mobile Number"
+            maxlength="20"
+            required
+        >
+
+        <button type="submit" id="trackButton">
+            TRACK MY ORDER
+        </button>
+
+    </form>
+
+    <div id="result"></div>
+
+    <div class="footer">
+        © JAY MAHADEV - All Rights Reserved
+    </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("trackingForm");
+const result = document.getElementById("result");
+const trackButton = document.getElementById("trackButton");
+
+// SAFE HTML TEXT
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// TRACK ORDER
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const id = document.getElementById("trackingId").value.trim();
+    const phone = document.getElementById("mobileNumber").value.trim();
+
+    if (!/^\d+$/.test(id) || !/^\d{10,20}$/.test(phone)) {
+        result.innerHTML = '<div class="error">Please enter a valid Tracking ID and Mobile Number.</div>';
+        return;
+    }
+
+    trackButton.disabled = true;
+    trackButton.textContent = "CHECKING...";
+
+    result.innerHTML = '<div class="loading">Checking your order...</div>';
+
+    try {
+
+        const response = await fetch(
+            "/api/track-order?id=" + encodeURIComponent(id) +
+            "&phone=" + encodeURIComponent(phone)
+        );
+
+        const data = await response.json();
+        console.log("TRACK API RESPONSE:", data);
+
+        if (!response.ok || !data.success) {
+
+            result.innerHTML =
+                '<div class="error">' +
+                escapeHTML(data.message || "Order not found.") +
+                '</div>';
+
+            return;
+        }
+
+        showOrder(data.order);
+
+    } catch (error) {
+
+        result.innerHTML =
+            '<div class="error">Server connection failed. Please try again.</div>';
+
+    } finally {
+
+        trackButton.disabled = false;
+        trackButton.textContent = "TRACK MY ORDER";
+
+    }
+
+});
+
+// DISPLAY ORDER
+
+function showOrder(order) {
+
+    const status = String(order.status || "Pending");
+    const normalStatus = status.toLowerCase();
+
+    const stages = [
+        "Pending",
+        "Confirmed",
+        "Shipped",
+        "Delivered"
+    ];
+
+    const currentStage = stages.findIndex(
+        stage => stage.toLowerCase() === normalStatus
+    );
+
+    let timelineHTML = "";
+
+    if (currentStage >= 0) {
+
+        timelineHTML = `
+            <div class="premium-timeline">
+                <h3>✦ Order Journey</h3>
+
+                <div class="premium-steps">
+
+              <div class="premium-progress-line">
+              <div class="premium-progress-fill"
+              style="width: ${currentStage < 0 ? 0 : (currentStage / 3) * 100}%;">
+              </div>
+              </div>
+
+    ${stages.map((stage, index) => `
+        <div class="premium-step ${index <= currentStage ? "completed" : ""}">
+            <div class="premium-circle">
+                ${index <= currentStage ? "✓" : index + 1}
+            </div>
+            <span>${stage}</span>
+        </div>
+    `).join("")}
+
+</div>
+            </div>
+        `;
+
+    } else {
+
+        timelineHTML = `
+            <div class="final-message cancelled">
+                <strong>${escapeHTML(status)}</strong>
+                <br>
+                Your order is not progressing through the normal delivery stages.
+            </div>
+        `;
+
+    }
+
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    const productsHTML = items.map(item => `
+        <div class="product-row">
+            <div>
+                <strong>${escapeHTML(item.name || "Product")}</strong>
+                <br>
+                <span>Quantity: ${escapeHTML(item.quantity)}</span>
+            </div>
+
+            <strong>₹${Number(item.price || 0) * Number(item.quantity || 0)}</strong>
+        </div>
+    `).join("");
+
+    result.innerHTML = `
+        <div class="order-card">
+
+            <div class="order-heading">
+                <span>✦ ORDER DETAILS ✦</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Tracking ID</span>
+                <strong>${escapeHTML(order.id)}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Customer Name</span>
+                <strong>${escapeHTML(order.customerName)}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Order Date</span>
+                <strong>${escapeHTML(order.date)}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Current Status</span>
+                <strong class="status">${escapeHTML(status)}</strong>
+            </div>
+
+            ${timelineHTML}
+
+            <h3 class="products-title">✦ Ordered Products</h3>
+
+            ${productsHTML || "<p>No product details available.</p>"}
+
+            <div class="total-box">
+                <span>Total Amount</span>
+                <span>₹${Number(order.total || 0).toLocaleString("en-IN")}</span>
+            </div>
+
+            <div class="final-message">
+                Thank you for choosing JAY MAHADEV.
+                <br>
+                We appreciate your trust!
+            </div>
+
+        </div>
+    `;
+}
+
+
+</script>
+    
+
+</body>
+</html>

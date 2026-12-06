@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAY MAHADEV | Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #090909;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            width: 350px;
+            max-width: 90%;
+            background: #151515;
+            padding: 35px;
+            border: 1px solid #dcb45f;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #e7bd69;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: #222;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #f5d58a, #b88632);
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #error {
+            color: #ff5555;
+            margin-top: 15px;
+        }
+
+/* JAY MAHADEV - PREMIUM ADMIN LOGIN THEME */
+
+body {
+    background: #E6FFFB !important;
+    color: #134E4A !important;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15px;
+    z-index: -2;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(6, 78, 59, 0.82),
+            rgba(15, 118, 110, 0.72),
+            rgba(214, 168, 79, 0.35)
+        ),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600")
+        center/cover no-repeat;
+    filter: blur(7px);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(6, 78, 59, 0.25);
+}
+
+.login-box {
+    position: relative;
+    z-index: 2;
+    width: min(400px, 92%);
+    padding: 40px 32px;
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #134E4A !important;
+    border: 2px solid #D6A84F !important;
+    border-radius: 22px !important;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.30) !important;
+    backdrop-filter: blur(15px);
+}
+
+.login-box h2 {
+    color: #0F766E !important;
+    font-size: 28px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #99F6E4;
+    border-radius: 10px;
+    outline: none;
+    background: #F0FDFA;
+    color: #134E4A;
+}
+
+.login-box input:focus {
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.login-box button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #0F766E, #D6A84F) !important;
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h2>ॐ JAY MAHADEV</h2>
+
+        <p>ADMIN PANEL LOGIN</p>
+
+        <form id="loginForm">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Admin Password"
+                required
+            >
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <div id="error"></div>
+
+    </div>
+
+    
+    <script>
+        document.getElementById("loginForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const password =
+                document.getElementById("password").value;
+
+            const errorBox =
+                document.getElementById("error");
+
+            errorBox.textContent = "Please wait...";
+
+            try {
+
+                const response = await fetch("/api/admin/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    credentials: "same-origin",
+
+                    body: JSON.stringify({
+                        password: password
+                    })
+
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    window.location.href = "/dashboard.html";
+
+                } else {
+
+                    errorBox.textContent =
+                        result.message || "Incorrect Password!";
+
+                }
+
+            } catch (error) {
+
+                console.error("Login Error:", error);
+
+                errorBox.textContent =
+                    "Server connection failed. Please try again.";
+
+            }
+
+        });
+    </script>
+
+
+</body>
+</html>

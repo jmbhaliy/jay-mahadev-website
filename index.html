@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JAY MAHADEV | Premium Store</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="royal-botanical.css">
+ </head>
+
+ <body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>JAY MAHADEV</span>
+    </div>
+
+    <div class="hamburger-wrapper">
+
+        <button id="menuToggle"
+                class="hamburger-btn"
+                type="button"
+                aria-label="Open Menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <!-- HAMBURGER DROPDOWN MENU -->
+
+<div id="hamburgerMenu" class="hamburger-menu">
+
+    <!-- CUSTOMER HEADER -->
+    <div id="customerMenuHeader" style="display:none; padding:20px; text-align:center;">
+        <img id="customerMenuPhoto"
+             src=""
+             alt="Customer Photo"
+             style="width:75px; height:75px; border-radius:50%; object-fit:cover; display:none; margin:0 auto 10px;">
+
+        <div id="customerMenuInitial"
+             style="width:75px; height:75px; border-radius:50%; background:#c9a44c; color:#fff; font-size:30px; display:flex; align-items:center; justify-content:center; margin:0 auto 10px;">
+        </div>
+
+        <h3 id="customerMenuName" style="margin:0;"></h3>
+    </div>
+
+    <!-- LOGIN: SHOW ONLY WHEN LOGGED OUT -->
+    <a href="#login" id="customerLoginMenuItem" data-screen="profile">
+        Login
+    </a>
+
+    <a href="#home" data-screen="home">01. Home</a>
+    <a href="#profile" data-screen="profile">02. My Profile</a>
+    <a href="#orders" data-screen="orders">03. My Orders</a>
+    <a href="#tracking" data-screen="tracking">04. Track Order</a>
+    <a href="#addresses" data-screen="addresses">05. My Address Book</a>
+    <a href="#products" data-screen="products">06. Products</a>
+    <a href="#reviews" data-screen="reviews">07. Review</a>
+    <a href="#contact" data-screen="contact">08. Contact</a>
+    <a href="#about" data-screen="about">09. About</a>
+    <a href="#career" data-screen="career">10. Career</a>
+
+    <!-- LOGOUT: SHOW ONLY WHEN LOGGED IN -->
+    <a href="#logout" id="customerLogoutMenuItem" style="display:none;">
+        Logout
+    </a>
+
+</div>
+
+
+    </div>
+
+    <div class="header-actions">
+
+        <button id="languageToggle"
+                class="language-toggle"
+                type="button">
+            ગુજરાતી
+        </button>
+
+    </div>
+
+</header>
+
+<!-- JAY MAHADEV APP SCREEN -->
+
+<div id="appScreen" class="app-screen" hidden>
+
+    <div class="app-screen-header">
+
+        <button
+            id="appBackButton"
+            type="button"
+            aria-label="Go Back">
+            ←
+        </button>
+
+        <h2 id="appScreenTitle">JAY MAHADEV</h2>
+
+    </div>
+
+    <div id="appScreenContent" class="app-screen-content">
+
+    </div>
+
+</div>
+
+<!-- END APP SCREEN -->
+
+
+
+<div id="menuOverlay" class="menu-overlay"></div>
+
+
+
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <span class="tag"
+              data-en="🕉️ THE LEGACY OF AYURVEDA"
+              data-gu="🕉️ આયુર્વેદનો વારસો">
+            🕉️ THE LEGACY OF AYURVEDA
+        </span>
+
+        <h1>
+            <span data-en="Nature's Wisdom."
+                  data-gu="પ્રકૃતિનું જ્ઞાન.">
+                Nature's Wisdom.
+            </span>
+            <br>
+            <span data-en="Royal Wellness."
+                  data-gu="શાહી સ્વાસ્થ્ય.">
+                Royal Wellness.
+            </span>
+        </h1>
+
+        <p data-en="Welcome to JAY MAHADEV — where traditional Ayurvedic wisdom meets quality, purity and trust. Discover a premium collection crafted with care."
+           data-gu="JAY MAHADEV માં આપનું સ્વાગત છે — જ્યાં આયુર્વેદનું પરંપરાગત જ્ઞાન ગુણવત્તા, શુદ્ધતા અને વિશ્વાસ સાથે મળે છે. અમારી વિશિષ્ટ પ્રોડક્ટ્સની શ્રેષ્ઠ શ્રેણી નિહાળો.">
+            Welcome to JAY MAHADEV — where traditional Ayurvedic wisdom meets quality, purity and trust. Discover a premium collection crafted with care.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#products"
+               class="gold-btn"
+               data-en="EXPLORE OUR COLLECTION →"
+               data-gu="અમારું કલેક્શન જુઓ →">
+                EXPLORE OUR COLLECTION →
+            </a>
+        </div>
+
+        <div class="hero-trust">
+            <span data-en="✦ Quality" data-gu="✦ ગુણવત્તા">✦ Quality</span>
+            <span data-en="✦ Trust" data-gu="✦ વિશ્વાસ">✦ Trust</span>
+            <span data-en="✦ Excellence" data-gu="✦ શ્રેષ્ઠતા">✦ Excellence</span>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- CUSTOMER TRUST SECTION -->
+
+
+<section class="trust-section">
+
+    <div class="trust-item">
+        <span>✦</span>
+        <h3 data-en="Quality & Care"
+            data-gu="ગુણવત્તા અને કાળજી">
+            Quality & Care
+        </h3>
+        <p data-en="Quality is our priority."
+           data-gu="ગુણવત્તા અમારી પ્રાથમિકતા છે.">
+            Quality is our priority.
+        </p>
+    </div>
+
+    <div class="trust-item">
+        <span>✧</span>
+        <h3 data-en="Customer Satisfaction"
+            data-gu="ગ્રાહક સંતોષ">
+            Customer Satisfaction
+        </h3>
+        <p data-en="Your satisfaction matters to us."
+           data-gu="તમારો સંતોષ અમારા માટે મહત્વનો છે.">
+            Your satisfaction matters to us.
+        </p>
+    </div>
+
+    <div class="trust-item">
+        <span>❖</span>
+        <h3 data-en="Trusted Service"
+            data-gu="વિશ્વાસપાત્ર સેવા">
+            Trusted Service
+        </h3>
+        <p data-en="Committed to serving you better."
+           data-gu="તમને વધુ સારી સેવા આપવા અમે પ્રતિબદ્ધ છીએ.">
+            Committed to serving you better.
+        </p>
+    </div>
+
+</section>
+
+
+
+<section class="products" id="products">
+
+    <span class="tag"
+          data-en="OUR COLLECTION"
+          data-gu="અમારું કલેક્શન">
+        OUR COLLECTION
+    </span>
+
+    <h2 data-en="Featured Products"
+        data-gu="ખાસ પ્રોડક્ટ્સ">
+        Featured Products
+    </h2>
+
+    <p class="section-desc"
+       data-en="Discover our exclusive collection."
+       data-gu="અમારી વિશિષ્ટ પ્રોડક્ટ્સની શ્રેણી નિહાળો.">
+        Discover our exclusive collection.
+    </p>
+
+    <!-- PRODUCT SEARCH -->
+
+    <div class="product-search-box">
+
+        <input
+            type="text"
+            id="productSearchInput"
+            placeholder="🔍 Search products by name or description..."
+            data-placeholder-en="🔍 Search products by name or description..."
+            data-placeholder-gu="🔍 પ્રોડક્ટનું નામ અથવા વિગતો શોધો..."
+        >
+
+        <button
+            type="button"
+            id="clearProductSearch"
+            aria-label="Clear Search"
+        >
+            ✕
+        </button>
+
+    </div>
+
+    <!-- PRODUCT SORTING -->
+
+    <div class="product-sort-box">
+
+        <label for="productSort"
+               data-en="Sort Products:"
+               data-gu="પ્રોડક્ટ ગોઠવો:">
+            Sort Products:
+        </label>
+
+        <select id="productSort">
+
+            <option value="default"
+                    data-en="Default Sorting"
+                    data-gu="ડિફોલ્ટ ગોઠવણી">
+                Default Sorting
+            </option>
+
+            <option value="price-low"
+                    data-en="Price: Low to High"
+                    data-gu="કિંમત: ઓછીથી વધુ">
+                Price: Low to High
+            </option>
+
+            <option value="price-high"
+                    data-en="Price: High to Low"
+                    data-gu="કિંમત: વધુથી ઓછી">
+                Price: High to Low
+            </option>
+
+            <option value="name-az"
+                    data-en="Name: A to Z"
+                    data-gu="નામ: A થી Z">
+                Name: A to Z
+            </option>
+
+            <option value="name-za"
+                    data-en="Name: Z to A"
+                    data-gu="નામ: Z થી A">
+                Name: Z to A
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- PRODUCT CATEGORY FILTER -->
+
+    <div class="product-category-box">
+
+        <label for="productCategory"
+               data-en="Shop By Category:"
+               data-gu="કેટેગરી પ્રમાણે જુઓ:">
+            Shop By Category:
+        </label>
+
+        <select id="productCategory">
+
+            <option value="all"
+                    data-en="All Products"
+                    data-gu="બધી પ્રોડક્ટ્સ">
+                All Products
+            </option>
+
+            <option value="ayurvedic"
+                    data-en="Ayurvedic"
+                    data-gu="આયુર્વેદિક">
+                Ayurvedic
+            </option>
+
+            <option value="health-care"
+                    data-en="Health Care"
+                    data-gu="હેલ્થ કેર">
+                Health Care
+            </option>
+
+            <option value="personal-care"
+                    data-en="Personal Care"
+                    data-gu="પર્સનલ કેર">
+                Personal Care
+            </option>
+
+            <option value="other"
+                    data-en="Other Products"
+                    data-gu="અન્ય પ્રોડક્ટ્સ">
+                Other Products
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- PRODUCT LIST -->
+
+    <div class="product-container" id="websiteProductList">
+
+        <p>Loading Products...</p>
+
+    </div>
+
+</section>
+
+
+<section class="about" id="about">
+
+    <div class="brand-story">
+
+        <span class="tag" data-en="ॐ OUR PHILOSOPHY" data-gu="ॐ આપણી વિચારધારા">
+            ॐ OUR PHILOSOPHY
+        </span>
+
+        <h2 data-en="THE SPIRIT OF JAY MAHADEV"
+            data-gu="જય મહાદેવની ઓળખ">
+            THE SPIRIT OF JAY MAHADEV
+        </h2>
+
+        <div class="story-divider"></div>
+
+        <p class="story-highlight"
+           data-en="Tradition in Our Values. Quality in Our Promise."
+           data-gu="આપણા મૂલ્યોમાં પરંપરા, આપણા વચનમાં ગુણવત્તા.">
+            Tradition in Our Values. Quality in Our Promise.
+        </p>
+
+        <p class="story-description"
+           data-en="Welcome to JAY MAHADEV — a brand inspired by the timeless wisdom of Ayurveda and Indian traditions."
+           data-gu="JAY MAHADEV માં આપનું સ્વાગત છે — આયુર્વેદના પરંપરાગત જ્ઞાન અને ભારતીય સંસ્કૃતિથી પ્રેરિત એક બ્રાન્ડ.">
+            Welcome to JAY MAHADEV — a brand inspired by the timeless wisdom of Ayurveda and Indian traditions.
+        </p>
+
+        <p class="story-description"
+           data-en="We believe that quality, transparency and customer satisfaction build lasting relationships."
+           data-gu="અમારું માનવું છે કે ગુણવત્તા, પારદર્શિતા અને ગ્રાહક સંતોષથી વિશ્વાસભર્યો સંબંધ બને છે.">
+            We believe that quality, transparency and customer satisfaction build lasting relationships.
+        </p>
+
+        <div class="story-values">
+
+            <div class="story-value">
+                <span>✧</span>
+                <h3 data-en="OUR VALUES" data-gu="આપણા મૂલ્યો">OUR VALUES</h3>
+                <p data-en="Tradition, honesty and responsibility."
+                   data-gu="પરંપરા, પ્રામાણિકતા અને જવાબદારી.">
+                    Tradition, honesty and responsibility.
+                </p>
+            </div>
+
+            <div class="story-value">
+                <span>❖</span>
+                <h3 data-en="OUR COMMITMENT" data-gu="આપણી પ્રતિબદ્ધતા">
+                    OUR COMMITMENT
+                </h3>
+                <p data-en="Careful attention to product quality."
+                   data-gu="પ્રોડક્ટની ગુણવત્તા પ્રત્યે ખાસ ધ્યાન.">
+                    Careful attention to product quality.
+                </p>
+            </div>
+
+            <div class="story-value">
+                <span>✦</span>
+                <h3 data-en="OUR PROMISE" data-gu="આપણું વચન">OUR PROMISE</h3>
+                <p data-en="Customer trust and dedicated service."
+                   data-gu="ગ્રાહકનો વિશ્વાસ અને સમર્પિત સેવા.">
+                    Customer trust and dedicated service.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- PREMIUM CONTACT SECTION -->
+
+
+
+<!-- PREMIUM CUSTOMER REVIEWS SECTION -->
+
+<section id="reviews" class="reviews-section customer-reviews-section">
+
+    <div class="reviews-heading">
+
+        <span class="reviews-eyebrow"
+              data-en="✧ CUSTOMER EXPERIENCES ✧"
+              data-gu="✧ ગ્રાહકોના અનુભવો ✧">
+            ✧ CUSTOMER EXPERIENCES ✧
+        </span>
+
+        <h2 data-en="What Our Customers Say"
+            data-gu="અમારા ગ્રાહકો શું કહે છે">
+            What Our Customers Say
+        </h2>
+
+        <p class="reviews-description"
+           data-en="Your trust inspires us to serve you better."
+           data-gu="તમારો વિશ્વાસ અમને વધુ સારી સેવા આપવા પ્રેરિત કરે છે.">
+            Your trust inspires us to serve you better.
+        </p>
+
+        <div class="reviews-divider">✦ ✦ ✦</div>
+
+    </div>
+
+    <div class="reviews-rating">
+        <p id="reviewSummary">Loading reviews...</p>
+    </div>
+
+    <div class="reviews-row">
+
+    <div id="reviewList" class="reviews-list"></div>
+
+    <div class="view-more-reviews">
+        <button type="button" onclick="openAllReviews()">
+            View More →
+        </button>
+    </div>
+
+</div>
+
+</section>
+
+<!-- END CUSTOMER REVIEWS SECTION -->
+
+
+
+</section>
+
+
+<!-- REVIEW FORM POPUP -->
+
+<div id="reviewFormModal" class="review-modal">
+
+    <div class="review-modal-content">
+
+        <button type="button"
+                class="review-close"
+                onclick="closeReviewForm()">×</button>
+
+        <h2 data-en="Share Your Experience"
+            data-gu="તમારો અનુભવ જણાવો">
+            Share Your Experience
+        </h2>
+
+        <form id="customerReviewForm">
+
+            <label data-en="Your Name" data-gu="તમારું નામ">
+                Your Name
+            </label>
+
+            <input type="text"
+                   id="reviewName"
+                   placeholder="Enter your name"
+                   required>
+
+            <label data-en="Your Rating" data-gu="તમારું રેટિંગ">
+                Your Rating
+            </label>
+
+            <select id="reviewRating" required>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Very Good</option>
+                <option value="3">★★★ - Good</option>
+                <option value="2">★★ - Average</option>
+                <option value="1">★ - Poor</option>
+            </select>
+
+            <label data-en="Your Review" data-gu="તમારો પ્રતિભાવ">
+                Your Review
+            </label>
+
+            <textarea id="reviewMessage"
+                      placeholder="Write your experience..."
+                      required></textarea>
+
+            <button type="submit"
+                    class="write-review-btn"
+                    data-en="SUBMIT REVIEW"
+                    data-gu="પ્રતિભાવ મોકલો">
+                SUBMIT REVIEW
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+ </section>
+
+ <section class="contact" id="contact">
+
+    <span class="tag"
+          data-en="GET IN TOUCH"
+          data-gu="અમારો સંપર્ક કરો">
+        GET IN TOUCH
+    </span>
+
+    <h2 data-en="We're Here To Help You"
+        data-gu="અમે તમારી મદદ માટે અહીં છીએ">
+        We're Here To Help You
+    </h2>
+
+    <p class="contact-description"
+       data-en="Have a question? Connect with JAY MAHADEV. We will be happy to assist you."
+       data-gu="તમને કોઈ પ્રશ્ન છે? JAY MAHADEV સાથે જોડાઓ. તમારી મદદ કરવામાં અમને આનંદ થશે.">
+        Have a question? Connect with JAY MAHADEV.
+        We will be happy to assist you.
+    </p>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+
+            <span>✆</span>
+
+            <h3 data-en="WhatsApp Support"
+                data-gu="વોટ્સએપ સપોર્ટ">
+                WhatsApp Support
+            </h3>
+
+            <p data-en="Connect with us directly on WhatsApp."
+               data-gu="વોટ્સએપ પર સીધા અમારી સાથે જોડાઓ.">
+                Connect with us directly on WhatsApp.
+            </p>
+
+            <a href="https://wa.me/919213665010"
+               target="_blank"
+               rel="noopener"
+               data-en="Chat on WhatsApp →"
+               data-gu="વોટ્સએપ પર વાત કરો →">
+                Chat on WhatsApp →
+            </a>
+
+        </div>
+
+        <div class="contact-card">
+
+            <span>✧</span>
+
+            <h3 data-en="Customer Care"
+                data-gu="ગ્રાહક સેવા">
+                Customer Care
+            </h3>
+
+            <p data-en="We are committed to helping our customers."
+               data-gu="અમારા ગ્રાહકોની મદદ કરવા અમે પ્રતિબદ્ધ છીએ.">
+                We are committed to helping our customers.
+            </p>
+
+            <a href="https://wa.me/919213665010"
+               target="_blank"
+               rel="noopener"
+               data-en="Contact Support →"
+               data-gu="સપોર્ટનો સંપર્ક કરો →">
+                Contact Support →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- JAY MAHADEV PREMIUM FOOTER -->
+
+
+<footer class="premium-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <h2>ॐ JAY MAHADEV</h2>
+
+            <p data-en="Tradition • Quality • Trust"
+               data-gu="પરંપરા • ગુણવત્તા • વિશ્વાસ">
+                Tradition • Quality • Trust
+            </p>
+
+            <p data-en="Your trusted destination for quality products and customer care."
+               data-gu="ગુણવત્તાયુક્ત પ્રોડક્ટ્સ અને ગ્રાહક સેવા માટેનું તમારું વિશ્વાસપાત્ર સ્થાન.">
+                Your trusted destination for quality products and customer care.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3 data-en="Quick Links"
+                data-gu="મહત્વપૂર્ણ લિંક્સ">
+                Quick Links
+            </h3>
+
+            <a href="#home"
+               data-en="Home"
+               data-gu="હોમ">Home</a>
+
+            <a href="#products"
+               data-en="Our Products"
+               data-gu="અમારી પ્રોડક્ટ્સ">Our Products</a>
+
+            <a href="track-order.html"
+               data-en="Track Order"
+               data-gu="ઓર્ડર ટ્રેક કરો">Track Order</a>
+
+            <a href="#about"
+               data-en="About Us"
+               data-gu="અમારા વિશે">About Us</a>
+
+            <a href="#contact"
+               data-en="Contact Us"
+               data-gu="અમારો સંપર્ક">Contact Us</a>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3 data-en="Contact Us"
+                data-gu="અમારો સંપર્ક">
+                Contact Us
+            </h3>
+
+            <p>WhatsApp: +91 92136 65010</p>
+
+            <p data-en="We are happy to assist you."
+               data-gu="તમારી મદદ કરવામાં અમને આનંદ થશે.">
+                We are happy to assist you.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p data-en="© 2026 JAY MAHADEV. All Rights Reserved."
+           data-gu="© 2026 JAY MAHADEV. સર્વાધિકાર સુરક્ષિત.">
+            © 2026 JAY MAHADEV. All Rights Reserved.
+        </p>
+
+        <p data-en="Made with ♥ and Trust"
+           data-gu="♥ અને વિશ્વાસ સાથે બનાવેલ">
+            Made with ♥ and Trust
+        </p>
+
+    </div>
+
+
+
+</footer>
+
+
+
+<script src="script.js"></script>
+<script src="language.js"></script>
+</body>
+</html>
