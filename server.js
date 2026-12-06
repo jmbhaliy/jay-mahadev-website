@@ -63,7 +63,7 @@ const bcrypt = require("bcryptjs");
 const rateLimit = require("express-rate-limit");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 if (!process.env.ADMIN_PASSWORD_HASH || !process.env.SESSION_SECRET) {
     console.error("Security Error: .env settings are missing!");
