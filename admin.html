@@ -176,6 +176,12 @@ body::after {
         <form id="loginForm">
 
             <input
+                type="text"
+                id="identifier"
+                placeholder="Mobile / Email (Leave blank for Super Admin)"
+            >
+
+            <input
                 type="password"
                 id="password"
                 placeholder="Enter Admin Password"
@@ -218,6 +224,7 @@ body::after {
                     credentials: "same-origin",
 
                     body: JSON.stringify({
+                        identifier: document.getElementById("identifier").value.trim(),
                         password: password
                     })
 

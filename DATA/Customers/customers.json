@@ -1,0 +1,61 @@
+[
+  {
+    "id": "1796456210719",
+    "name": "Jayvant Bhaliya..",
+    "phone": "6354892098",
+    "passwordHash": "$2b$12$GOp.Tbrjg9GEZ7acG1xazeSSMokX5jHPcL3Jpt7cIGFaGrkNXQXCq",
+    "email": "jayvantbhaliya0403@gmail.com",
+    "addresses": [
+      {
+        "id": "1796456270149",
+        "label": "home k",
+        "fullName": "BHALIYA JAYVANTBHAI MANBHAI",
+        "phone": "9213665010",
+        "address": "Matalpar Mahuva Jesar",
+        "landmark": "khari road",
+        "city": "Bhavanagar",
+        "state": "Gujarat",
+        "pincode": "364145",
+        "isDefault": false
+      },
+      {
+        "id": "1796459693939",
+        "label": "home",
+        "fullName": "BHALIYA JAYVANTBHAI MANBHAI",
+        "phone": "6354892098",
+        "address": "Matalpar Mahuva Jesar",
+        "landmark": "",
+        "city": "Bhavanagar",
+        "state": "Gujarat",
+        "pincode": "364145",
+        "isDefault": true,
+        "name": "Jayubha"
+      },
+      {
+        "id": "1796459746446",
+        "label": "home",
+        "fullName": "BHALIYA JAYVANTBHAI MANBHAI",
+        "phone": "6354892098",
+        "address": "Matalpar Mahuva Jesar",
+        "landmark": "",
+        "city": "Bhavanagar",
+        "state": "Gujarat",
+        "pincode": "364145",
+        "isDefault": false
+      },
+      {
+        "id": "1796542054990",
+        "label": "Test Address",
+        "fullName": "Bhaliya Bhai",
+        "phone": "9978397456",
+        "address": "at matalpar ta jesar mahuva bhavnagar gujkrat",
+        "landmark": "bagdana jesar high way",
+        "city": "bhavnagar",
+        "state": "gujarat",
+        "pincode": "364145",
+        "isDefault": false
+      }
+    ],
+    "createdAt": "2026-12-05T07:36:50.719Z"
+  }
+]
